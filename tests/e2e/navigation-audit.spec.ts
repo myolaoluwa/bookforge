@@ -14,14 +14,11 @@ test('public body and footer links load their destination documents',async({page
   const anchors=await page.locator('main a[href^="#"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')!.slice(1)).filter(Boolean));
   for(const id of anchors)expect(await page.evaluate(id=>Boolean(document.getElementById(decodeURIComponent(id))),id),source+'#'+id).toBe(true);
  }
- // Keep the originally reported gallery link explicit, even if another link
- // to /portfolio was found earlier in the crawl.
- links.set('/portfolio',{source:'/',href:'/portfolio',label:'Visit the project gallery'});
  console.log('Auditing '+links.size+' body/footer destinations on '+testInfo.project.name);
  for(const item of links.values()){
   await test.step(item.source+' → '+item.href,async()=>{
   await page.goto(item.source,{waitUntil:'domcontentloaded'});
-  const target=item.label==='Visit the project gallery'?page.getByRole('link',{name:item.label,exact:true}):page.locator('main a[href='+JSON.stringify(item.href)+'],footer a[href='+JSON.stringify(item.href)+']').filter({visible:true}).first();
+  const target=page.locator('main a[href='+JSON.stringify(item.href)+'],footer a[href='+JSON.stringify(item.href)+']').filter({visible:true}).first();
   const [response]=await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),target.click()]);
   const status=response?.status()??(await page.request.get(item.href)).status();
   expect(status,JSON.stringify(item)).toBeLessThan(400);

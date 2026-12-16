@@ -1,9 +1,9 @@
 .author-reviews{padding:88px 0;scroll-margin-top:100px}
 .reviews-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:clamp(40px,6vw,96px);align-items:start}
 .reviews-heading{padding-top:20px}
-.reviews-heading h2{font:400 clamp(38px,3.6vw,56px)/1.04 var(--serif);letter-spacing:-.025em;color:var(--ink);max-width:9ch;margin:0 0 24px}
+.reviews-heading :is(h1,h2){font:400 clamp(38px,3.6vw,56px)/1.04 var(--serif);letter-spacing:-.025em;color:var(--ink);max-width:9ch;margin:0 0 24px}
 .reviews-heading>p{font-size:14px;line-height:1.85;max-width:30ch;color:var(--paper-muted);margin:0 0 28px}
-.reviews-heading .text-link{font-size:12px;margin:0;color:var(--ink)}
+.reviews-heading .text-link{font-size:14px;margin:0;color:var(--ink)}
 .reviews-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
 .review-card{margin:0;padding:24px 0 28px;border-top:1px solid var(--paper-line);display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
 .review-card blockquote{margin:20px 0 28px}
@@ -24,5 +24,5 @@
 .reviews-awaiting p{font-size:14px;line-height:1.8;color:var(--paper-muted);max-width:52ch;margin:0}
 .reviews-awaiting .text-link{margin:0;align-self:center}
 
-@media(max-width:900px){.reviews-layout{grid-template-columns:1fr;gap:32px}.reviews-heading{padding-top:0}.reviews-heading h2{max-width:none;font-size:44px;margin-bottom:16px}.reviews-heading>p{max-width:48ch;margin-bottom:18px}.reviews-awaiting{grid-template-columns:48px 1fr}.reviews-awaiting>.text-link{grid-column:2}}
-@media(max-width:600px){.author-reviews{padding:52px 0}.reviews-layout{gap:28px}.reviews-heading h2{font-size:40px;max-width:12ch}.reviews-grid{grid-template-columns:1fr}.review-card{padding:22px 0 26px}.review-card blockquote{margin:16px 0 20px}.review-card blockquote p{font-size:30px;max-width:25ch}.reviews-awaiting{grid-template-columns:1fr;gap:16px}.reviews-awaiting>.text-link{grid-column:1}}
+@media(max-width:900px){.reviews-layout{grid-template-columns:1fr;gap:32px}.reviews-heading{padding-top:0}.reviews-heading :is(h1,h2){max-width:none;font-size:44px;margin-bottom:16px}.reviews-heading>p{max-width:48ch;margin-bottom:18px}.reviews-awaiting{grid-template-columns:48px 1fr}.reviews-awaiting>.text-link{grid-column:2}}
+@media(max-width:600px){.author-reviews{padding:52px 0}.reviews-layout{gap:28px}.reviews-heading :is(h1,h2){font-size:40px;max-width:12ch}.reviews-grid{grid-template-columns:1fr}.review-card{padding:22px 0 26px}.review-card blockquote{margin:16px 0 20px}.review-card blockquote p{font-size:30px;max-width:25ch}.reviews-awaiting{grid-template-columns:1fr;gap:16px}.reviews-awaiting>.text-link{grid-column:1}}

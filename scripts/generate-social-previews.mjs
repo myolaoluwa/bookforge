@@ -1,43 +1,41 @@
-// Reproducible social cards: original photographic study, supplied logo, local fonts.
-import {chromium} from '@playwright/test';
-import sharp from 'sharp';
-import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
-import {fileURLToPath} from 'node:url';
-const root=fileURLToPath(new URL('../',import.meta.url));
-const data=(file,mime)=>`data:${mime};base64,${readFileSync(root+'public/'+file).toString('base64')}`;
-const background=data('brand/share/bookforge-cinematic-still.webp','image/webp');
-const logo=data('brand/bookforge-bf-on-dark.png','image/png');
-const font=name=>data('fonts/'+name,'font/woff2');
-const cards={
- home:{label:'FOR THE AUTHOR IN YOU',lines:['Your story.','Beautifully','finished.'],description:'Editing, design & publishing support.',tag:'FROM YOUR MANUSCRIPT TO YOUR NEXT CHAPTER'},
- editing:{label:'MANUSCRIPT EDITING',lines:['Your voice.','Every word,','considered.'],description:'Clarity, flow and care for your manuscript.',tag:'KEEP YOUR VOICE. BRING YOUR STORY INTO FOCUS.'},
- formatting:{label:'PRINT & EBOOK FORMATTING',lines:['A beautiful','book, inside','and out.'],description:'Considered interiors. A pleasure to read.',tag:'EBOOK · PAPERBACK · HARDCOVER'},
- covers:{label:'BOOK COVER DESIGN',lines:['Your story.','An irresistible','first look.'],description:'A cover shaped around the world within.',tag:'DESIGN FOR PRINT & DIGITAL EDITIONS'},
- discovery:{label:'AUTHOR PRESENCE & DISCOVERY',lines:['Your words.','Their next','great read.'],description:'Thoughtful support for your author presence.',tag:'READER RESEARCH · AUTHOR PROFILE SUPPORT'},
- resources:{label:'RESOURCES FOR INDEPENDENT AUTHORS',lines:['Your next','chapter,','made clearer.'],description:'Practical guidance for the book you’re making.',tag:'MANUSCRIPTS · PROOFS · FINAL FILES'}
-};
-const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function html(card){return `<!doctype html><html lang="en"><meta charset="utf-8"><style>
-@font-face{font-family:Manrope;src:url(${font('manrope-latin.woff2')}) format('woff2');font-weight:400 600}
-@font-face{font-family:Cormorant;src:url(${font('cormorant-latin.woff2')}) format('woff2');font-weight:400}
-*{box-sizing:border-box}body{margin:0;background:#07110d;color:#faf4e9;font-family:Manrope,sans-serif}.card{width:1200px;height:630px;position:relative;overflow:hidden}
-.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,15,12,.38),rgba(5,15,12,.22) 42%,transparent 69%)}
-.brand{position:absolute;top:47px;left:62px;display:flex;align-items:center;gap:13px;height:56px}.brand-lockup{width:268px;height:57px;object-fit:contain}.wordmark{width:182px;height:auto;filter:brightness(0) invert(1)}.studio{font-size:9px;letter-spacing:3.8px;color:#dbc4a5;margin:4px 0 0 3px}
-.label{position:absolute;top:140px;left:65px;font-size:11px;letter-spacing:2.5px;color:#d7af79;margin:0}
-h1{position:absolute;left:60px;top:177px;margin:0;font:400 87px/.87 Cormorant,serif;letter-spacing:-1.8px}h1 span{display:block}h1 span:last-child{color:#e1bc86;font-style:italic}
-.description{position:absolute;top:435px;left:65px;font-size:18px;line-height:1.6;width:480px;margin:0;color:#f0e9da}
-.footer{position:absolute;bottom:41px;left:65px;right:65px;padding-top:18px;border-top:1px solid #b896624d;display:flex;align-items:center;justify-content:space-between}.tag{font-size:9px;letter-spacing:1.7px;color:#cfbfa6}.signature{font:italic 27px Cormorant,serif;color:#f2dfbc}.signature span{font:22px Manrope,sans-serif;margin-left:12px}
-</style><div class="card"><img class="scene" src="${background}" alt=""><div class="shade"></div><div class="brand"><img class="brand-lockup" src="${logo}" alt="BookForge"></div><p class="label">${escape(card.label)}</p><h1>${card.lines.map(s=>`<span>${escape(s)}</span>`).join('')}</h1><p class="description">${escape(card.description)}</p><div class="footer"><span class="tag">${escape(card.tag)}</span><span class="signature">The art of the finished book.<span>↗</span></span></div></div></html>`;}
-mkdirSync(root+'outputs/social',{recursive:true});
-const browser=await chromium.launch({channel:'msedge'});
-try{
- for(const [key,card] of Object.entries(cards)){
-  const page=await browser.newPage({viewport:{width:1200,height:630},deviceScaleFactor:1});
-  await page.setContent(html(card));await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.images).map(img=>img.decode()))});
-  const bytes=await page.screenshot();
-  await sharp(bytes).png({palette:true,colours:256,dither:0.6,effort:10}).toFile(root+`public/brand/share/bookforge-${key}-v3.png`);
-  if(key==='home')writeFileSync(root+'outputs/social/home-v3.html',html(card));
-  await page.close();
- }
- console.log('Rendered six cinematic 1200x630 sharing previews using the supplied BookForge logo.');
-}finally{await browser.close()}
+﻿import { chromium } from '@playwright/test'
+import sharp from 'sharp'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import cards from '../lib/bookforge/share-cards.json' with {type:'json'}
+
+const asset = path => fileURLToPath(new URL('../public/' + path, import.meta.url))
+const data = (path, mime) => 'data:' + mime + ';base64,' + readFileSync(asset(path)).toString('base64')
+const logo = readFileSync(asset('brand/binding.svg'),'utf8')
+const css = `
+@font-face{font-family:Display;src:url(${data('fonts/cormorant-latin.woff2','font/woff2')})}
+@font-face{font-family:Text;src:url(${data('fonts/manrope-latin.woff2','font/woff2')})}
+body{margin:0;background:#0c201d;color:#fff9eb;font:32px Text}
+img,main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+main{box-sizing:border-box;padding:55px 0 0 68px;background:linear-gradient(90deg,#071c19 1%,rgba(7,27,24,.94) 26%,rgba(7,27,24,.67) 45%,transparent 64%)}
+header{display:flex;align-items:center;gap:14px;font:50px Display;letter-spacing:-2px}
+svg{width:56px}
+h1{font:100px/.94 Display;letter-spacing:-4px;margin:64px 0 27px;width:max-content}
+p{margin:0;letter-spacing:-1px}
+footer{position:absolute;bottom:63px;color:#f1c88b;font-weight:650;display:flex;align-items:center;gap:22px}
+i{width:30px;height:3px;background:currentColor;position:relative;transform:rotate(-45deg)}
+i:after{content:"";position:absolute;right:0;top:-9px;width:18px;height:18px;border:solid currentColor;border-width:3px 3px 0 0;transform:rotate(45deg)}
+`
+const browser=await chromium.launch({channel:'msedge'})
+try {
+  const page=await browser.newPage({viewport:{width:1200,height:630}})
+  for (const card of Object.values(cards)) {
+    await page.setContent(`<!doctype html><meta charset="utf-8"><style>${css}</style>
+      <img src="${data('craft/study-'+card.art+'.webp','image/webp')}">
+      <main><header>${logo}BookForge</header><h1>${card.first}<br>${card.second}</h1>
+      <p>${card.line}</p><footer>${card.action}<i></i></footer></main>`)
+    await page.evaluate(async limit=>{
+      await Promise.all([document.fonts.ready,document.images[0].decode()])
+      const h=document.querySelector('h1')
+      for(let px=99;h.offsetWidth>limit && px>70;px--)h.style.fontSize=px+'px'
+    },card.art==='pages'?410:card.art==='publishing'?540:607)
+    const result=await sharp(await page.screenshot()).png({palette:true,colours:256,dither:.45,effort:8})
+      .toFile(asset('brand/share/'+card.file))
+    console.log(card.file,result.size)
+  }
+} finally {await browser.close()}

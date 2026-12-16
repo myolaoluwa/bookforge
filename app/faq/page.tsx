@@ -5,7 +5,7 @@ import {metadata} from '@/lib/bookforge/seo';
 export const generateMetadata=()=>metadata('Frequently asked questions','Answers to common questions about editing, book design, publishing preparation, pricing and working with BookForge.','/faq');
 
 export default function FAQ(){return <>
- <PageIntro label="Before your next chapter" title="Frequently asked questions."><p>A little clarity before we begin. Find answers about the work, the scope and what happens next.</p></PageIntro>
+ <PageIntro title="Frequently asked questions"/>
  <AuthorFAQ/>
- <section className="wrap page-end"><h2>Still have a question?</h2><p>Tell us about your book and the help you need.</p><CTA/></section>
+ <section className="wrap page-end"><h2>Ask about your own manuscript</h2><CTA/></section>
 </>}

@@ -1,0 +1,19 @@
+{
+  "method": "Qualitative query and search-result review on 2026-12-15; no search-volume, difficulty, CPC or ranking data was available.",
+  "clusters": [
+    {"primary": "book editing formatting and cover design", "intent": "commercial", "page": "/", "status": "implemented", "evidence": "inferred from BookForge's combined offer"},
+    {"primary": "publishing services for independent authors", "intent": "commercial", "page": "/services", "status": "implemented", "evidence": "observed provider pages for self-publishing services in web results"},
+    {"primary": "manuscript copyediting services", "intent": "commercial", "page": "/services/manuscript-editing", "status": "implemented", "evidence": "observed competing copyediting service page in web results"},
+    {"primary": "ebook formatting service", "intent": "commercial", "page": "/services/ebook-formatting", "status": "implemented", "evidence": "observed EPUB formatting service pages in web results"},
+    {"primary": "paperback interior formatting service", "intent": "commercial", "page": "/services/paperback-formatting", "status": "implemented", "evidence": "observed print formatting service pages in web results"},
+    {"primary": "hardcover interior formatting", "intent": "commercial", "page": "/services/hardcover-formatting", "status": "implemented", "evidence": "inferred from BookForge's actual service"},
+    {"primary": "book cover design for self-published authors", "intent": "commercial", "page": "/services/book-cover-design", "status": "implemented", "evidence": "observed print-cover requirements and competing service pages"},
+    {"primary": "Amazon KDP publishing preparation", "intent": "commercial", "page": "/services/kdp-publishing-preparation", "status": "implemented", "evidence": "inferred from BookForge's actual service and KDP guidance"},
+    {"primary": "book marketing and launch planning", "intent": "commercial", "page": "/services/book-marketing", "status": "implemented", "evidence": "inferred from BookForge's actual service; demand unverified"},
+    {"primary": "Goodreads author profile setup", "intent": "commercial", "page": "/services/goodreads-author-setup", "status": "implemented", "evidence": "inferred from BookForge's actual service; demand unverified"},
+    {"primary": "book design portfolio samples", "intent": "commercial investigation", "page": "/portfolio", "status": "implemented", "evidence": "inferred from author's need to inspect prior work"},
+    {"primary": "book formatting and editing quote", "intent": "transactional", "page": "/pricing", "status": "implemented", "evidence": "inferred from author's cost question"},
+    {"primary": "prepare manuscript for editing quote", "intent": "informational", "page": "/resources/prepare-your-manuscript", "status": "implemented", "evidence": "inferred from recurring inquiry requirements"},
+    {"primary": "how to review a book proof", "intent": "informational", "page": "/resources/review-your-book-proof", "status": "implemented", "evidence": "inferred from BookForge's production workflow"}
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "home": {
+    "art": "hardback",
+    "first": "Ready to publish",
+    "second": "your book?",
+    "line": "Editing, cover design & formatting",
+    "action": "Get a quote from Adele",
+    "file": "bookforge-home-v5.png",
+    "alt": "BookForge. Ready to publish your book? Editing, cover design & formatting. Get a quote from Adele."
+  },
+  "formatting": {
+    "art": "publishing",
+    "first": "One book.",
+    "second": "Print & Kindle.",
+    "line": "Interior layout and eBook formatting",
+    "action": "Explore your options",
+    "file": "bookforge-formatting-v5.png",
+    "alt": "BookForge. One book. Print & Kindle. Interior layout and eBook formatting. Explore your options."
+  },
+  "editing": {
+    "art": "pages",
+    "first": "A fresh eye",
+    "second": "on your draft.",
+    "line": "Copyediting and proofreading",
+    "action": "See a sample edit",
+    "file": "bookforge-editing-v5.png",
+    "alt": "BookForge. A fresh eye on your draft. Copyediting and proofreading. See a sample edit."
+  },
+  "covers": {
+    "art": "paperback",
+    "first": "Make readers",
+    "second": "look twice.",
+    "line": "Cover design for print and eBooks",
+    "action": "Explore cover design",
+    "file": "bookforge-covers-v5.png",
+    "alt": "BookForge. Make readers look twice. Cover design for print and eBooks. Explore cover design."
+  },
+  "discovery": {
+    "art": "publishing",
+    "first": "Who will find",
+    "second": "your book?",
+    "line": "Book marketing and author profiles",
+    "action": "Explore your options",
+    "file": "bookforge-discovery-v5.png",
+    "alt": "BookForge. Who will find your book? Book marketing and author profiles. Explore your options."
+  },
+  "resources": {
+    "art": "pages",
+    "first": "Before you",
+    "second": "publish.",
+    "line": "Practical guides for authors",
+    "action": "Read the guides",
+    "file": "bookforge-resources-v5.png",
+    "alt": "BookForge. Before you publish. Practical guides for authors. Read the guides."
+  },
+  "portfolio": {
+    "art": "hardback",
+    "first": "Look inside",
+    "second": "the book.",
+    "line": "Cover, print layout and Kindle samples",
+    "action": "Read a sample chapter",
+    "file": "bookforge-portfolio-v5.png",
+    "alt": "BookForge. Look inside the book. Cover, print layout and Kindle samples. Read a sample chapter."
+  }
+}

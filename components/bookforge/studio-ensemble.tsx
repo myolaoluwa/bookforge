@@ -1,6 +1,8 @@
 'use client';
+import {DocumentLink} from '@/components/bookforge/document-link'
+
 import Image from 'next/image';
-import {useEffect,useRef,useState,useSyncExternalStore} from 'react';
+import {useMemo,useEffect,useRef,useState,useSyncExternalStore} from 'react';
 import {Arrow} from './ui';
 import {adeleProfile} from '@/lib/bookforge/team';
 import type {DomeController} from './portrait-dome';
@@ -13,7 +15,7 @@ const slots:StudioIntroduction[]=[
 ];
 const subscribeReady=()=>()=>{};
 export function StudioEnsemble({people}:{people:StudioIntroduction[]}){
- const entries=people.length?people.map((person,index)=>({...person,portrait:person.portrait||slots[index%slots.length].portrait,alt:person.portrait?person.alt:'Illustrative bookmaking scene; not a staff portrait.'})):slots;
+ const entries=useMemo(()=>people.length?people.map((person,index)=>({...person,portrait:person.portrait||slots[index%slots.length].portrait,alt:person.portrait?person.alt:'Illustrative bookmaking scene; not a staff portrait.'})):slots,[people]);
  const hydrated=useSyncExternalStore(subscribeReady,()=>true,()=>false);
  const [selected,setSelected]=useState(people.length?Math.floor(people.length/2):1),[mode,setMode]=useState<'still'|'interactive'>('still'),[moving,setMoving]=useState(false);
  const host=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),controller=useRef<DomeController|null>(null);
@@ -35,12 +37,12 @@ export function StudioEnsemble({people}:{people:StudioIntroduction[]}){
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.15;controller.current?.visible(visible);if(visible)void start()},{threshold:[0,.15]});
   observer.observe(area);preference.addEventListener('change',update);
   return()=>{disposed=true;observer.disconnect();preference.removeEventListener('change',update);controller.current?.destroy();controller.current=null};
- },[people]);
+ },[entries]);
  useEffect(()=>{if(mode!=='still')return;const rail=host.current?.querySelector<HTMLElement>('.portrait-still'),card=rail?.children[selected] as HTMLElement|undefined;if(rail&&card)rail.scrollTo({left:card.offsetLeft-rail.offsetLeft-(rail.clientWidth-card.clientWidth)/2,behavior:'instant'})},[selected,mode]);
  function choose(index:number){setSelected(index);controller.current?.goTo(index)}
  function step(direction:number){choose((selected+direction+entries.length)%entries.length)}
  return <section className="ensemble" id="people" aria-labelledby="studio-people-heading" data-gallery-mode={mode} data-moving={moving}>
-  <div className="ensemble-heading"><p className="ensemble-label">The Bookforge studio</p><h2 id="studio-people-heading">The minds behind<br/><em>your book.</em></h2><p>{people.length?<>Different perspectives.<br/>One shared care for your story.</>:<>Led by Adele.<br/>Care in every chapter.</>}</p></div>
+  <div className="ensemble-heading"><h2 id="studio-people-heading">Meet the studio</h2></div>
   <div ref={host} className="portrait-dome" role="region" aria-roledescription="carousel" aria-label="Studio portrait and craft gallery" aria-describedby="portrait-gallery-help" tabIndex={mode==='interactive'?0:undefined} onKeyDown={event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();step(event.key==='ArrowRight'?1:-1)}}}>
    <span className="dome-word" aria-hidden="true">Bookforge</span><canvas ref={canvas} className="portrait-canvas" aria-hidden="true"/>
    <div className="portrait-still" role="group" aria-label="Studio portraits" tabIndex={mode==='still'?0:undefined}>{entries.map((entry,index)=><button key={entry.id} type="button" className="portrait-print" disabled={!hydrated} aria-pressed={selected===index} aria-controls="studio-introduction-bio" onClick={()=>choose(index)}>
@@ -49,9 +51,9 @@ export function StudioEnsemble({people}:{people:StudioIntroduction[]}){
    <p className="dome-gesture" id="portrait-gallery-help">{mode==='interactive'?'Slowly rolling · Use the arrows to explore':'Choose a portrait or use the arrows below'}</p>
   </div>
   <div className="ensemble-reading"><div className="ensemble-selection"><div className="ensemble-label">{person.placeholder?'Introduction placeholder':person.role}</div><h3>{person.placeholder?person.role:person.name}</h3><div className="ensemble-pagination"><span>{String(selected+1).padStart(2,'0')} / {String(entries.length).padStart(2,'0')}</span><button type="button" disabled={!hydrated||entries.length<2} aria-label="Previous studio portrait" onClick={()=>step(-1)}><Arrow/></button><button type="button" disabled={!hydrated||entries.length<2} aria-label="Next studio portrait" onClick={()=>step(1)}><Arrow/></button></div></div>
-   <div className="ensemble-bio" id="studio-introduction-bio" aria-live={moving?'off':'polite'} aria-atomic="true"><p>{person.summary}</p>{person.href&&<a className="text-link" href={person.href}>Read the introduction <Arrow/></a>}</div>
+   <div className="ensemble-bio" id="studio-introduction-bio" aria-live={moving?'off':'polite'} aria-atomic="true"><p>{person.summary}</p>{person.href&&<a className="text-link" href={person.href}>Read the full profile <Arrow/></a>}</div>
   </div>
   <div className="ensemble-roster" role="group" aria-label="Choose a studio introduction">{entries.map((entry,index)=><button type="button" key={entry.id} disabled={!hydrated} aria-pressed={selected===index} aria-controls="studio-introduction-bio" onClick={()=>choose(index)}>{entry.placeholder?entry.role:entry.name}</button>)}</div>
-  <div className="ensemble-closing"><p>A personal collaboration, from the first conversation.</p><a className="text-link" href="/request-a-proposal">Tell us about your book <Arrow/></a></div>
+  <div className="ensemble-closing"><DocumentLink className="text-link" href="/contact">Contact Adele <Arrow/></DocumentLink></div>
  </section>;
 }

@@ -9,8 +9,15 @@ Production domain routes and public origin are declared in vite.config.ts and em
 Deploy from the project directory:
 
 ```powershell
+$env:SITE_INDEXABLE = 'true'
 npm.cmd run build
-npx.cmd wrangler deploy --config dist/server/wrangler.json
+if ($LASTEXITCODE -ne 0) { throw "Build failed." }
+Remove-Item Env:SITE_INDEXABLE
+npx.cmd wrangler deployments list --config dist/server/wrangler.json
+if ($LASTEXITCODE -ne 0) { throw "Check Cloudflare access to the existing BookForge Worker." }
+npx.cmd wrangler deploy --config dist/server/wrangler.json --keep-vars
+if ($LASTEXITCODE -ne 0) { throw "Deployment failed." }
+node scripts/check-release.mjs
 ```
 
-SITE_INDEXABLE remains false until a separate launch decision. Local .env.local retains its localhost URL. Domain connection does not configure the domain's mailbox or Resend sender verification.
+The approved public release uses SITE_INDEXABLE=true at build time. Keep the default false for private previews. Local .env.local retains its localhost URL. Domain connection does not configure the domain's mailbox or Resend sender verification.

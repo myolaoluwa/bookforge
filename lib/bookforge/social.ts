@@ -1,14 +1,9 @@
 import {authorMetadata} from './metadata-copy';
-export const socialCards={
- home:{file:'bookforge-home-v3.png',alt:'BookForge: Your story. Beautifully finished. Warm-lit books, a forest-green hardcover and a fountain pen beside the studio logo.'},
- formatting:{file:'bookforge-formatting-v3.png',alt:'BookForge: A beautiful book, inside and out. Cinematic books and cream pages for print and ebook formatting.'},
- editing:{file:'bookforge-editing-v3.png',alt:'BookForge: Your voice. Every word, considered. A warmly lit writing desk with books and a fountain pen.'},
- covers:{file:'bookforge-covers-v3.png',alt:'BookForge: Your story. An irresistible first look. A forest-green clothbound book in warm copper light.'},
- discovery:{file:'bookforge-discovery-v3.png',alt:'BookForge: Your words. Their next great read. Warm-lit books with author presence and discovery support.'},
- resources:{file:'bookforge-resources-v3.png',alt:'BookForge: Your next chapter, made clearer. Practical author guidance beside a cinematic book still life.'}
-} as const;
+import socialCards from './share-cards.json';
+export {socialCards};
 export type SocialCard=keyof typeof socialCards;
 export function socialCardFor(path:string):SocialCard{
+ if(path==='/portfolio'||path.startsWith('/portfolio/'))return 'portfolio';
  if(path.startsWith('/resources')||path.startsWith('/insights'))return 'resources';
  if(path==='/services/manuscript-editing')return 'editing';
  if(path==='/services/book-cover-design')return 'covers';

@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 48" fill="#e5bd84">
+  <title>BookForge</title>
+  <!-- Opposing page angles and a continuous baseline form the binding. -->
+  <g transform="matrix(1 .28 0 1 4 1)">
+    <path fill-rule="evenodd" d="M0 0h10C17 0 20 3 20 8c0 4-2 6-6 7 5 1 8 4 8 8 0 6-4 9-12 9H0v-1.6l3-.6V2.2l-3-.6ZM8 2v12h2c3.5 0 5-2 5-6s-1.6-6-5-6Zm0 14v14h2c4.6 0 6.5-2.3 6.5-7 0-4.6-2.3-7-6.5-7Z"/>
+  </g>
+  <path transform="matrix(1 -.28 0 1 28 7.16)" d="M0 0h22v8h-1.6C19 3 18 2 14 2H8v13h4c3 0 3.7-1 4.4-4H18v10h-1.6c-.7-3-1.4-4-4.4-4H8v12.6l5 .8V32H0v-1.6l3-.8V2.4l-3-.8Z"/>
+  <path d="M1 36.5 27 44l26-7.5v3L27 47 1 39.5Z"/>
+</svg>

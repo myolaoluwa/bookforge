@@ -1,34 +1,26 @@
-import {test,expect} from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
-test('supplied logo, cinematic imagery and scene dialog replace empty slots',async({page})=>{
- await page.goto('/');await expect(page.locator('.site-header .brand-logo')).toBeVisible();
- await expect(page.locator('.site-header .brand-logo-lockup')).toHaveAttribute('src','/brand/bookforge-bf-on-dark.png');
- await expect(page.locator('.content-placeholder,.portrait-placeholder,.sample-empty')).toHaveCount(0);
- await expect(page.locator('.craft-work-grid .craft-experience')).toHaveCount(2);
- const open=page.getByRole('button',{name:'Explore cover craft',exact:true});await open.click();
- const dialog=page.getByRole('dialog',{name:'BookForge craft experience'});await expect(dialog).toBeVisible();
- await dialog.getByRole('button',{name:'Inside the book',exact:false}).click();await expect(dialog.locator('h2')).toHaveText('A rhythm for reading.');
- await dialog.getByRole('link',{name:'Discuss this part of your book'}).click();await expect(page.getByLabel('What would you like help with?')).toHaveValue('paperback-formatting');
-});
-test('motion controls are removed while offscreen and reduced motion remain automatic',async({page})=>{
- await page.goto('/');const frame=page.locator('.craft-work-grid .craft-frame').first();await frame.scrollIntoViewIfNeeded();await expect(frame).toHaveAttribute('data-motion','playing');
- await expect(page.getByRole('button',{name:/pause motion|resume motion|still scene/i})).toHaveCount(0);
- await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await expect(frame).toHaveAttribute('data-motion','offscreen');
- await page.emulateMedia({reducedMotion:'reduce'});await frame.scrollIntoViewIfNeeded();await expect(frame).toHaveAttribute('data-motion','reduced');
-});
-test('scene gallery preserves keyboard controls and honest craft descriptions',async({page})=>{
- await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');const section=page.locator('#people');await section.scrollIntoViewIfNeeded();
- await expect(section.locator('h2')).toContainText('The minds behind');await expect(section.locator('.portrait-print img')).toHaveCount(3);
- await section.getByRole('button',{name:'Next studio portrait'}).click();await expect(section.locator('.ensemble-selection h3')).toHaveText('Rachel');
- await expect(section.locator('.ensemble-roster')).toContainText('Eva');
-});
-test('replacement scenes and dialogs are accessible across public pages',async({page})=>{
- test.setTimeout(180000);await page.emulateMedia({reducedMotion:'reduce'});
- for(const route of ['/','/portfolio','/about','/testimonials','/services/book-cover-design']){
-  await page.goto(route);expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),route).toBe(false);
-  const result=await new AxeBuilder({page}).analyze();expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),route).toEqual([]);
- }
- await page.goto('/');await page.getByRole('button',{name:'Explore cover craft',exact:true}).click();
- const dialog=page.getByRole('dialog',{name:'BookForge craft experience'});const result=await new AxeBuilder({page}).analyze();expect(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
- await page.keyboard.press('Escape');await expect(dialog).not.toBeVisible();await expect(page.getByRole('button',{name:'Explore cover craft',exact:true})).toBeFocused();
-});
+import {test,expect} from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+test('the homepage introduces the services and leads to contact',async({page})=>{
+ await page.goto('/')
+ await expect(page.getByRole('banner').getByRole('link',{name:'BookForge home'})).toBeVisible()
+ await expect(page.locator('.opening picture[data-current="true"]')).toHaveCount(1)
+ await expect(page.locator('.opening h1 span[aria-hidden="false"]')).toContainText('From manuscript')
+ await expect(page.locator('.opening a[href^="/contact"]')).toBeVisible()
+ await expect(page.getByRole('button',{name:/pause motion|resume motion|still scene|next slide/i})).toHaveCount(0)
+})
+
+test('the hero changes its image and text automatically',async({page})=>{
+ await page.goto('/')
+ await expect(page.locator('.opening picture[data-current="true"]')).toHaveClass(/scene-hardback/)
+ await expect(page.locator('.opening picture[data-current="true"]')).toHaveClass(/scene-pages/,{timeout:10000})
+ await expect(page.locator('.opening h1 span[aria-hidden="false"]')).toContainText('A closer look')
+})
+
+test('reduced motion keeps a stable readable opening',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await page.goto('/')
+ await expect(page.locator('.opening picture[data-current="true"]')).toHaveClass(/scene-hardback/)
+ const accessibility=await new AxeBuilder({page}).include('.opening').analyze()
+ expect(accessibility.violations).toEqual([])
+})

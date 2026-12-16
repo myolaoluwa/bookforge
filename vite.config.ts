@@ -71,7 +71,7 @@ export default defineConfig(async ({ command }) => {
                 ],
                 vars: {
                   SITE_ORIGIN: "https://bookforge.ink",
-                  SITE_INDEXABLE: "false",
+                  SITE_INDEXABLE: process.env.SITE_INDEXABLE === "true" ? "true" : "false",
                 },
               }
             : {}),

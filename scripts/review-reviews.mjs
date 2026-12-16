@@ -1,0 +1,15 @@
+import {chromium} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+const data=readFileSync('lib/bookforge/featured-reviews.ts','utf8');
+const js=ts.transpile(data.replaceAll('export ',''),{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None});
+const reviews=Function(js+';return featuredFiverrReviews')();
+let source=readFileSync('components/bookforge/author-reviews.tsx','utf8').replace(/^import .*;\r?\n/gm,'').replace('export async function','async function');
+const code=ts.transpile(source,{jsx:ts.JsxEmit.React,target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.None});
+const component=Function('React','published','featuredFiverrReviews','Arrow',code+';return AuthorReviews')(React,async()=>[],reviews,()=>null);
+const html=renderToStaticMarkup(await component());
+const css=['globals','editorial','reviews'].map(n=>readFileSync(`app/${n}.css`,'utf8')).join('\n');
+const browser=await chromium.launch({channel:'msedge'});
+for(const width of [1440,768,390,320]){const page=await browser.newPage({viewport:{width,height:1000}});await page.setContent(`<base href="http://127.0.0.1:5173/"><style>${css}</style>${html}`);await page.evaluate(()=>document.fonts.ready);await page.locator('#author-reviews').screenshot({path:`outputs/review/reviews-${width}.png`});console.log(JSON.stringify({width,cards:await page.locator('.review-card').count(),overflow:await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)}));await page.close();}await browser.close();

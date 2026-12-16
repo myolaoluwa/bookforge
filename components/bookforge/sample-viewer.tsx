@@ -1,18 +1,36 @@
-'use client';
-import {useState,useSyncExternalStore} from 'react';
-import {Book} from './book';
+'use client'
+import {PrintSpread,chapter,paragraphs} from './print-spread'
+import Image from 'next/image'
+import {useState,useSyncExternalStore} from 'react'
 
-const views=['Cover','Print interior','Ebook preview'] as const;
-const subscribeReady=()=>()=>{};
-export function SampleViewer(){
- const ready=useSyncExternalStore(subscribeReady,()=>true,()=>false);
- const [view,setView]=useState<(typeof views)[number]>('Print interior');
- const [large,setLarge]=useState(false);
+const views=[
+ {id:'cover',label:'Cover',note:'Gold lettering sits inside a border of ferns. The leaves stop short of the title so it stays legible at thumbnail size.'},
+ {id:'print',label:'Print interior',note:'The book title runs above the left page and the chapter name above the right. The page numbers stay on the same baseline.'},
+ {id:'ebook',label:'eBook preview',note:'The same chapter reflows as you enlarge the text. This browser preview shows the reading layout.'}
+]
+const subscribe=()=>()=>{}
+export function SampleViewer({initial}:{initial?:string}){
+ const ready=useSyncExternalStore(subscribe,()=>true,()=>false)
+ const [view,select]=useState(views.find(v=>v.id===initial)??views[0])
+ const [large,enlarge]=useState(false)
+ function choose(next:typeof view){
+  select(next)
+  const url=new URL(location.href)
+  url.searchParams.set('view',next.id)
+  history.replaceState(history.state,'',url)
+ }
+
  return <div className="sample-viewer">
-  <div className="sample-toolbar"><div className="sample-switch" role="group" aria-label="Book sample views">{views.map(name=><button key={name} type="button" disabled={!ready} aria-pressed={view===name} onClick={()=>setView(name)}>{name}</button>)}</div><button className="sample-size" type="button" disabled={!ready} aria-pressed={large} onClick={()=>setLarge(!large)}>{large?'Standard view':'Enlarge reading view'}</button></div>
-  <div className={'sample-canvas'+(large?' enlarged':'')} role="region" aria-label={view+' demonstration'} tabIndex={0}>
-   {view==='Cover'?<Book/>:view==='Print interior'?<div className="sample-spread"><article><span className="sample-running">The space between words</span><h3>Every story<br/>starts somewhere.</h3><p>There is a moment between the last line written and the first page held. A space for care. For choosing what stays, what breathes, and what welcomes a reader in.</p><p>A story needs room. A margin for the hand that holds it. A pause between one thought and the next.</p><span className="sample-page-number">6</span></article><article><span className="sample-running">A note on beginnings</span><p>The work is in the small decisions. A chapter that begins with confidence. A sentence given just enough room. A line that carries the eye comfortably to its end.</p><p>Nothing asks to be noticed. Everything helps the story.</p><p>Turn the page. There is more ahead.</p><span className="sample-page-number">7</span></article></div>:<article className="ebook-study"><span className="sample-running">Chapter one</span><h3>Room for a beginning.</h3><p>A screen has no fixed page. These words have room to change, to grow a little larger, and to meet a reader where they are.</p><p>This is a browser illustration of a reading layout. The delivered EPUB, its navigation and its behavior on reading devices are separate production checks.</p><h4>A place to pause</h4><p>Clear headings and a comfortable reading measure leave the story at the center.</p></article>}
+  <div className="sample-toolbar">
+   <div className="sample-switch" role="group" aria-label="Book sample views">{views.map(v=>
+    <button key={v.id} disabled={!ready} aria-pressed={view.id===v.id} onClick={()=>choose(v)}>{v.label}</button>
+   )}</div>
+   <button className="sample-size" disabled={!ready} aria-pressed={large} onClick={()=>enlarge(!large)}>{large?'Standard view':view.id==='cover'?'Enlarge cover':'Enlarge reading view'}</button>
   </div>
-  <div className="sample-annotation"><p><strong>{view==='Cover'?'Typography sets the tone.':view==='Print interior'?'The details make the reading experience.':'A reading layout that can breathe.'}</strong> {view==='Cover'?'A restrained cover study exploring hierarchy and the space around a title.':view==='Print interior'?'Chapter hierarchy, a consistent reading measure and room at the binding edge. Enlarge the view to inspect the type.':'Use the larger reading view to see the text adapt. This browser preview is not an EPUB file or a compatibility certification.'}</p><span>Original Bookforge demonstration<br/>Not a client publication</span></div>
+  <div key={view.id} className={'sample-canvas'+(large?' enlarged':'')} role="region" aria-label={view.label+' demonstration'} tabIndex={0}>
+   {view.id==='cover'?<Image className="sample-jacket" src="/craft/study-hardback-small.webp" alt="The Space Between Words, gold type and fern leaves on a green cloth cover" unoptimized width={840} height={840} priority/>:
+    view.id==='print'?<PrintSpread/>:<article className="ebook-study">{chapter}{paragraphs.map(p=><p key={p}>{p}</p>)}</article>}
+  </div>
+  <div className="sample-annotation"><p aria-live="polite">{view.note}</p><span>BookForge studio study</span></div>
  </div>
 }

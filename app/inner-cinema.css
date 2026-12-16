@@ -1,6 +1,6 @@
 /* Photographic openings for studio and service pages. Reading and form pages
    retain their quieter introductions. Copy sits on a protected ink field. */
-.inner-intro{position:relative;isolation:isolate;background:var(--ink);color:var(--paper);overflow:hidden;border-top:1px solid var(--line)}
+.inner-intro{position:relative;isolation:isolate;background:var(--ink);color:var(--paper);overflow:hidden;border-top:0}
 .inner-intro-image{position:absolute;inset:0 0 0 auto;width:60%;margin:0;z-index:-1}
 .inner-intro-image picture,.inner-intro-image img{display:block;width:100%;height:100%}
 .inner-intro-image img{object-fit:cover;object-position:62% center}

@@ -1,0 +1,31 @@
+﻿[
+  {
+    "label": "Verb tense",
+    "before": "She was not sure how long she was trapped in the spatial prison contained in the simple gold ring.",
+    "after": "She was not sure how long she had been trapped in the spatial prison contained within the simple gold ring.",
+    "changes": [
+      "had been",
+      "within"
+    ],
+    "note": "“Had been trapped” makes the sequence clear. Sumeema is already inside the ring when she wonders how long she’s been there."
+  },
+  {
+    "label": "Repetition",
+    "before": "Time was meaningless while she occupied the small but comfortable prison.",
+    "after": "Time was meaningless while she occupied the small but comfortable space.",
+    "changes": [
+      "space"
+    ],
+    "note": "The previous sentence already calls the ring a prison. “Space” lets the reader notice the unexpected comfort of the place."
+  },
+  {
+    "label": "Sentence flow",
+    "before": "She knew deep in her heart, one day she would escape.",
+    "after": "Deep in her heart, she knew that one day she would escape.",
+    "changes": [
+      "Deep in her heart,",
+      "that"
+    ],
+    "note": "Moving the opening phrase gives the sentence a natural pause. The last words still carry Sumeema’s certainty that she will escape."
+  }
+]

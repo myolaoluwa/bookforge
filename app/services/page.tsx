@@ -1,5 +1,7 @@
-import {PageIntro,CTA,Arrow} from '@/components/bookforge/ui';
-import {services} from '@/lib/bookforge/content';
+import {ServiceIndex} from '@/components/bookforge/studio-sections'
+import {PublishingPlatforms} from '@/components/bookforge/publishing-platforms'
+import {PageIntro,CTA} from '@/components/bookforge/ui';
+
 import {metadata} from '@/lib/bookforge/seo';
 export const generateMetadata=()=>metadata('Publishing services for independent authors','Compare editing, ebook and print formatting, cover design, KDP preparation, book marketing and Goodreads author support.','/services');
-export default function Services(){return <><PageIntro scene="editing" label="Editorial · Production · Discoverability" title="The right care, at the right stage."><p>Start with the part of your book that needs attention. We agree the deliverables, responsibilities and review stages before production begins.</p></PageIntro><section className="paper-section"><div className="wrap service-directory">{services.map(s=><article key={s.slug}><span className="section-label">{s.category}</span><h2><a href={'/services/'+s.slug}>{s.name}</a></h2><p>{s.intro}</p><a href={'/services/'+s.slug} className="text-link">Explore {s.name.toLowerCase()} <Arrow/></a></article>)}</div></section><section className="wrap page-end"><h2>Not sure where to begin?</h2><p>Tell us what you have and what you want to make. The brief can help define the next step.</p><CTA/></section></>}
+export default function Services(){return <><PageIntro scene="study-children" title="Publishing services"><p>Choose one service or combine several. If you already have a cover or an edited manuscript, tell me what’s finished.</p></PageIntro><ServiceIndex/><PublishingPlatforms/><section className="wrap page-end"><h2>Which service fits your draft?</h2><p>Tell me what you’ve finished and where you’re stuck. A few sentences are enough.</p><CTA/></section></>}

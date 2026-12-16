@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test';
 
 test('platforms form one moving row and pause on keyboard focus',async({page})=>{
- await page.goto('/');
+ await page.goto('/services');
  const strip=page.getByRole('region',{name:/Publishing platforms: Amazon Kindle/});
  await strip.scrollIntoViewIfNeeded();
  await page.mouse.move(0,0);
@@ -23,9 +23,19 @@ test('platforms form one moving row and pause on keyboard focus',async({page})=>
 });
 
 test('reduced motion keeps one readable set of platforms without animation',async({page})=>{
- await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/services');
  const track=page.locator('.platforms-track');
  expect(await track.evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
  await expect(page.locator('.platform-mark:visible')).toHaveCount(6);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
+
+test('the homepage connects platform choices to Adele',async({page})=>{
+ await page.goto('/')
+ const section=page.getByRole('region',{name:'Your book. Your publishing path.'})
+ await expect(section).toBeVisible()
+ await expect(section.getByRole('region',{name:/Publishing platforms/})).toBeVisible()
+ await section.getByRole('link',{name:'Ask Adele about formats'}).click()
+ await expect(page).toHaveURL(/\/contact$/)
+ await expect(page.getByLabel('What would you like help with?')).toBeVisible()
+})

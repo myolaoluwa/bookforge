@@ -6,7 +6,7 @@ export const site = {
  name:'BookForge Publishing Studio',
  origin:resolveSiteOrigin(process.env.SITE_ORIGIN),
  indexable:process.env.SITE_INDEXABLE === 'true',
- contact:process.env.CONTACT_EMAIL || '',
+ contact:process.env.CONTACT_EMAIL || 'hello@bookforge.ink',
 };
 export function backendReady(){return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_ANON_KEY)}
 export function inquiriesReady(){return backendReady() && Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.RATE_LIMIT_SALT && process.env.TURNSTILE_SECRET_KEY && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY)}

@@ -1,32 +1,53 @@
-﻿# SEO review
+# BookForge SEO audit — 15 December 2026
 
-Public pages render meaningful headings and service copy in their initial response. No root loading boundary hides that content behind JavaScript. The emotional H1 is accompanied immediately by an explicit description of editing, formatting, covers and publishing support. Individual service pages carry the specific search intent rather than repeating a keyword list in the hero.
+## Scope and baseline
 
-Every public route has a distinct title, description and canonical tag. The origin is configurable. Staging defaults to `noindex,nofollow` and an empty sitemap; the requested custom domain is not assumed active. Public project/article/team URLs require published data. Admin and proposal routes stay noindex. Unknown records return a genuine 404. No fabricated ratings, Person records, client works, FAQ rich-result promises or SEO performance claims are added.
+Reviewed the Next App Router source running on Vinext and a local Worker preview. The production host could not be reached from this environment with HTTP, so live redirects, live indexing settings, Search Console coverage, field Core Web Vitals and real traffic remain unverified. A web search returned a four-month-old cached result for an unrelated AI book generator at `bookforge.ink`; that is a stale search snapshot, not proof of the current server response.
 
-## Live query spot-check, 4 November 2026
+| Priority | Initial finding | Action or status |
+| --- | --- | --- |
+| Critical to launch | Live HTTP and Search Console state unavailable; an old search result describes a different product | Verify the live homepage, ownership, canonical, sitemap, indexing and removal of obsolete URLs after deployment |
+| High | No automated check for metadata coverage across public routes | Added `tests/unit/seo.test.ts` for distinct titles/descriptions, canonical and social URLs, sitemap quality and exclusions |
+| High | Empty `/insights` page could be indexable with no articles | It now sends `noindex,follow` until approved articles exist; the sitemap already excludes it when empty |
+| Medium | Legal and accessibility routes used fallback metadata | Added route-specific, accurate search copy |
+| Medium | Dynamic sitemap records had no modification dates or content quality filter | Added validated CMS inclusion and `lastModified` for valid timestamps |
+| Medium | No reproducible response-level SEO smoke check | Added `scripts/check-seo-response.mjs` for rendered titles, descriptions, H1, canonical origin, private proposal and real 404 |
+| Pending | Field performance, geographic demand, rankings and lead attribution unavailable | Do not infer values. Connect Search Console and Bing Webmaster Tools after ownership verification |
 
-Queries checked: `professional book formatting services EPUB paperback authors`, `manuscript editing services independent authors`, `Goodreads author profile setup optimization service`. This is an exploratory, unlocalized search snapshot, not country-specific keyword research. No volume, difficulty or rank position is inferred.
+The site already had canonical metadata, social cards, a sitemap, robots rules, visible service content, a contact path and factual Organization/WebSite/Person data. The CMS prevents publishing projects without permission, a cover, alt text and deliverables. These controls remain in place.
 
-Provider pages appearing in the returned results included [Author.Coach formatting](https://author.coach/products/book-formatting-services), [Writers Nest Studio layouts](https://writersneststudio.com/book-layout/), [Williams & Rose author services](https://www.williamsandrose.com/author-services) and [Archetype Editing](https://www.archetypeediting.com/). Their page descriptions distinguish print PDF, EPUB, platform preparation and editorial levels. These observations support keeping Bookforge's service intents distinct; they do not substantiate any Bookforge capability or serve as endorsements. No competitor copy was imported.
+## Local validation
 
-The Goodreads query did not provide enough reliable niche service evidence in the returned snapshot to validate demand. Treat that candidate as unverified and use [official Author Program information](https://www.goodreads.com/author/program) and [author guidelines](https://www.goodreads.com/author/guidelines) for factual platform distinctions.
+- Before this change: typecheck passed; 99 unit/integration tests passed.
+- After this change: typecheck passed; 102 unit/integration tests passed; ESLint passed; Worker production build passed.
+- Local built Worker: eight representative pages returned 200 with title, description, H1 and production canonical origin. `/request-a-proposal` returned 200 with `noindex`. An unknown route returned 404. `/robots.txt` and `/sitemap.xml` returned 200.
+- The local build used `SITE_INDEXABLE=false`; its robots rules disallow crawling and its sitemap is empty by design. This does not establish the deployed environment's indexing setting.
+- No comparable field performance or search analytics measurements were available. No SEO score or ranking change is claimed.
 
-Remaining: select target countries with the owner, conduct localized research, connect real Search Console, review original specialist-authored articles, approve portfolio evidence and validate the final origin, social sharing image and production indexing settings. A raster PNG variant of the existing brand sharing graphic is generated and referenced by metadata; real social-platform preview checks remain a launch task.
+## Changed files
 
+`app/[page]/page.tsx`, `app/sitemap.ts`, `lib/bookforge/metadata-copy.ts`, `tests/unit/seo.test.ts`, `scripts/check-seo-response.mjs`, and the SEO documents in this folder.
 
+## Remaining live checks
 
-## Author-focused metadata, 6 November 2026
+Check `https://bookforge.ink/`, `/robots.txt`, `/sitemap.xml`, `/services/manuscript-editing` and a nonexistent URL from an outside network. Confirm HTTPS and preferred-host redirects, title and canonical response HTML, the production `SITE_INDEXABLE` value, and whether the old AI generator URL is still served or only cached. Use Search Console URL Inspection for the homepage and service pages. Inspect mobile layout and collect a real PageSpeed or CrUX baseline. Keep any customer evidence subject to approval.
 
-Search titles and descriptions for main routes, services and author checklists are maintained in lib/bookforge/metadata-copy.ts. Search copy names the service and its benefit to an independent author; social headlines use a warmer invitation with the same accurate description. Dynamic portfolio, article and team records keep their supplied metadata. No invented results, awards or endorsements are used.
+## Phase status
 
-The homepage search title is Book Editing, Formatting & Cover Design | BookForge. Existing service-specific 1200x630 PNG sharing images remain in use. The default canonical origin now points to the current Cloudflare deployment, with SITE_ORIGIN taking precedence for a future custom domain. Indexing remains controlled by SITE_INDEXABLE; this copy update does not enable it.
+| Brief phase | Status | Evidence or reason |
+| --- | --- | --- |
+| 1–2 Repository and baseline audit | Completed locally | Routes, metadata, sitemap, content, schema and Worker preview inspected; live host blocked |
+| 3–4 Keywords and competitors | Completed provisionally | 14 qualitative clusters; no volume or ranking metrics |
+| 5 Technical SEO | Improved | Unique metadata, sitemap gates and noindex behavior; live redirects pending |
+| 6 On-page content | Existing implementation reviewed | Service and resource copy already specific; no unverified claims added |
+| 7 Programmatic SEO | Existing implementation reviewed | Eight service routes, three resource routes and approval-gated CMS templates; no thin mass pages added |
+| 8–10 Performance, images, mobile | Partially reviewed | Build and responsive assets inspected; no field or device measurements |
+| 11 AI discovery | Existing implementation reviewed | Crawlable factual content and schema; no speculative crawler changes |
+| 12 Search integrations | Pending account access | Search Console and Bing ownership/submissions unverified |
+| 13 Conversion | Existing implementation reviewed | Services link to quote/contact and samples; live inquiry delivery unverified |
+| 14 Analytics | Pending account access | No tracking added without privacy review |
+| 15 Authority | Documented | See keyword research; no outreach or listings submitted |
+| 16–17 QA and final audit | Completed locally | Typecheck, lint, tests, build and local rendered response checks passed; live audit pending |
+| 18–20 Documentation, deployment, report | Prepared | SEO documents complete; deployment withheld per the brief |
 
-
-## Cinematic social preview artwork, 6 November 2026
-
-Replaced the six v1 link-preview references with versioned v2 PNGs. Original 1200x630 editorial compositions combine the supplied BookForge symbol and wordmark, local Cormorant/Manrope fonts, and a generated photographic book still life. The homepage reads: Your story. Beautifully finished. Each service category has its own headline; alt descriptions match the new artwork. No client book or publication is implied.
-
-Reproduce the cards with node scripts/generate-social-previews.mjs. The background is public/brand/share/bookforge-cinematic-still.webp. Source generation: built-in imagegen, exec-f4904999-43d9-4e20-92cb-5bd6e66f35bc.png; cinematic forest-green clothbound book, ivory book stack, open pages and fountain pen on walnut, warm copper light, dark negative space at left, no lettering or logos. Supplied logo is composited separately without redrawing it.
-
-Fresh image URLs allow social crawlers to retrieve the redesign. Platforms can retain cached previews for previously shared page URLs.
+Google's [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap) and [structured-data policies](https://developers.google.com/search/docs/appearance/structured-data/sd-policies) informed the checks. Neither guarantees indexing or rich results.
