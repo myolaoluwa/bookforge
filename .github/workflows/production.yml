@@ -1,0 +1,58 @@
+name: BookForge production
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bookforge-production
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          SITE_INDEXABLE: 'true'
+          SITE_ORIGIN: https://bookforge.ink
+      - name: Check production build before publishing
+        run: |
+          node_modules/.bin/wrangler dev --local --config dist/server/wrangler.json --port 5193 > "$RUNNER_TEMP/preview.log" 2>&1 &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:5193/ -o /dev/null
+          node scripts/check-release.mjs http://127.0.0.1:5193
+      - name: Deploy to Cloudflare
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Deployment skipped. Configure the CLOUDFLARE_API_TOKEN secret and CLOUDFLARE_ACCOUNT_ID variable."
+            exit 1
+          fi
+          node_modules/.bin/wrangler deploy --config dist/server/wrangler.json --keep-vars --message "GitHub $GITHUB_SHA"
+      - name: Verify live SEO and public pages
+        run: |
+          for attempt in 1 2 3; do
+            if node scripts/check-release.mjs; then exit 0; fi
+            sleep 10
+          done
+          exit 1
