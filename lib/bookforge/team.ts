@@ -1,8 +1,8 @@
 ﻿export const adeleProfile={
  slug:'adele',name:'Adele Affie',role:'Studio Director',
  summary:'I help independent authors turn a draft into a book they can hold, read on a screen and share with readers.',
- portrait:'/team/studio-portrait.webp',
- alt:'Adele Affie seated in a black cap and T-shirt, holding a red teddy bear.',
+ portrait:'/team/adele.webp',
+ alt:'Adele Affie in a black collared blouse, with her braids swept to one side.',
  source:'https://www.fiverr.com/verifiled_aff',
  introduction:[
   'I’m Adele. I design book interiors and help authors plan how to introduce their work to readers.',

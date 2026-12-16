@@ -11,11 +11,13 @@ export type StudioIntroduction={id:string;name:string;role:string;summary:string
 const slots:StudioIntroduction[]=[
  {id:'eva',name:'Eva',role:'Studio Team',summary:'Meet Eva, part of the BookForge studio.',portrait:'/team/eva-editor.webp',alt:'Eva in a forest-green blazer and ivory blouse, with long braids and silver necklaces, in a quiet book-filled studio.'},
  {id:'adele',name:'Adele',role:adeleProfile.role,summary:adeleProfile.summary,portrait:adeleProfile.portrait,alt:adeleProfile.alt,href:'/team/adele'},
- {id:'rachel',name:'Rachel',role:'Studio Team',summary:'Meet Rachel, part of the BookForge studio.',portrait:'/team/rachel.webp',alt:'Rachel, a member of the BookForge studio, wearing a black collared blouse with her braids swept to one side.'},
 ];
 const subscribeReady=()=>()=>{};
 export function StudioEnsemble({people}:{people:StudioIntroduction[]}){
- const entries=useMemo(()=>people.length?people.map((person,index)=>({...person,portrait:person.portrait||slots[index%slots.length].portrait,alt:person.portrait?person.alt:'Illustrative bookmaking scene; not a staff portrait.'})):slots,[people]);
+ const entries=useMemo(()=>people.length?people.map(person=>{
+  const match=slots.find(slot=>person.href==='/team/'+slot.id)
+  return match&&(!person.portrait||match.id==='adele')?{...person,portrait:match.portrait,alt:match.alt}:person
+ }):slots,[people]);
  const hydrated=useSyncExternalStore(subscribeReady,()=>true,()=>false);
  const [selected,setSelected]=useState(people.length?Math.floor(people.length/2):1),[mode,setMode]=useState<'still'|'interactive'>('still'),[moving,setMoving]=useState(false);
  const host=useRef<HTMLDivElement>(null),canvas=useRef<HTMLCanvasElement>(null),controller=useRef<DomeController|null>(null);

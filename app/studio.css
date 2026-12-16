@@ -74,7 +74,7 @@ body .page-intro{padding-block:clamp(48px,6vw,96px)}
 :is(.scope-note,.compare-options) summary:after{content:'';flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:4px}
 :is(.scope-note,.compare-options)[open] summary:after{transform:rotate(225deg)}
 .director{grid-template-columns:2fr 3fr;max-width:1170px}
-.director img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 33%}
+.director img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 12%}
 .director h2,.correspondence h1{margin-block:24px}
 .route-note{padding-block:30px;border-top:1px solid var(--line)}
 .route-note p{font:32px/1.15 var(--serif)}
