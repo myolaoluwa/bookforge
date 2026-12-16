@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Return canonical and sharing tags in the initial head for every crawler.
+  htmlLimitedBots: /.*/,
 };
 
 export default nextConfig;

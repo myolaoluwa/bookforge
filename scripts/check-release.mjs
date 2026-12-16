@@ -20,10 +20,13 @@ for (const url of urls) {
   assert.equal(url.origin, origin)
   assert.doesNotMatch(url.pathname, /^\/(admin|api|request-a-proposal)\b/)
   const html = await read(url.pathname)
-  assert.match(html, /name="robots" content="index, follow"/, url.pathname)
-  const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1]
+  const head = html.split('</head>')[0]
+  assert.match(head, /name="robots" content="index, follow"/, url.pathname)
+  assert.match(head, /property="og:image"/, url.pathname)
+  assert.match(head, /name="twitter:card" content="summary_large_image"/, url.pathname)
+  const canonical = head.match(/rel="canonical" href="([^"]+)"/)?.[1]
   assert.equal(new URL(canonical).href, url.href)
-  const title = html.match(/<title>(.*?)<\/title>/)?.[1]
+  const title = head.match(/<title>(.*?)<\/title>/)?.[1]
   assert.ok(title && !titles.has(title), url.pathname + ' missing or repeated title')
   titles.add(title)
   if(url.pathname === '/contact') assert.match(html, /mailto:hello@bookforge\.ink/)
