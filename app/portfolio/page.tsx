@@ -7,8 +7,8 @@ import {EditionGallery} from '@/components/bookforge/edition-gallery'
 import {SampleViewer} from '@/components/bookforge/sample-viewer';
 import {optionalEntries} from '@/lib/bookforge/database';
 import {services} from '@/lib/bookforge/content';
-import {metadata} from '@/lib/bookforge/seo';
-export const generateMetadata=()=>metadata('Book design & formatting portfolio','Compare a clothbound cover, a typeset spread and a reflowable eBook in this BookForge design study.','/portfolio');
+import {metadata as pageMetadata} from '@/lib/bookforge/seo';
+export const metadata=pageMetadata('Book design & formatting portfolio','Compare a clothbound cover, a typeset spread and a reflowable eBook in this BookForge design study.','/portfolio');
 export default async function Portfolio({searchParams}:{searchParams:Promise<{service?:string;q?:string;view?:string;from?:string}>}){const filter=await searchParams;const source=services.find(s=>s.slug===filter.from);const all=await optionalEntries('projects');const entries=all.filter(p=>(!filter.service||(Array.isArray(p.data.services)&&p.data.services.includes(filter.service)))&&(!filter.q||(p.title+' '+p.summary).toLowerCase().includes(filter.q.toLowerCase())));return <><PageIntro title="Selected work">
   <nav className="collection-nav" aria-label="Portfolio sections">
     <a href="#covers">Covers</a><a href="#children">Children’s books</a><a href="#interiors">Book interiors</a><a href="#copyediting">Copyediting</a><a href="#samples">Interactive sample</a>

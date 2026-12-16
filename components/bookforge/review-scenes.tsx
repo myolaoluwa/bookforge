@@ -36,7 +36,7 @@ export function ReviewScenes({reviews,standalone,gig}:{reviews:FeaturedReview[];
      <track kind="captions" src="/author-review.vtt" srcLang="en" label="English" default/>
     </video>
     {failed?<a href="/author-review.mp4">Open video file</a>:!started&&
-     <button type="button" aria-label="Play Matthew Fiedler’s review, 57 seconds" onClick={()=>{
+     <button type="button" aria-label="Watch review 0:57 by Matthew Fiedler" onClick={()=>{
       const player=video.current
       if(!player)return
       player.play().then(()=>player.focus()).catch(()=>setStarted(true))

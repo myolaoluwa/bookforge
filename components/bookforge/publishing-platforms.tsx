@@ -19,6 +19,6 @@ export function PublishingPlatforms(){return <section className="publishing-plat
   </div>
  </div>
  <div className="platforms-window" tabIndex={0} role="region" aria-label={'Publishing platforms: '+platforms.map(platform=>platform.name).join(', ')+'. Focus to pause the moving logos.'}>
-  <div className="platforms-track" aria-hidden="true">{[0,1].map(group=><div className="platforms-group" key={group}>{[0,1].flatMap(repeat=>platforms.map(platform=><span className={'platform-mark platform-mark-'+platform.file} data-repeat={repeat>0?'true':undefined} key={repeat+'-'+platform.file}><Image unoptimized loading="eager" src={'/platforms/'+platform.src} width={platform.width} height={platform.height} alt=""/>{platform.file==='apple-books'&&<span>Apple Books</span>}</span>))}</div>)}</div>
+  <div className="platforms-track" aria-hidden="true">{[0,1].map(group=><div className="platforms-group" key={group}>{[0,1].flatMap(repeat=>platforms.map(platform=><span className={'platform-mark platform-mark-'+platform.file} data-repeat={repeat>0?'true':undefined} key={repeat+'-'+platform.file}><Image unoptimized loading="eager" fetchPriority="low" src={'/platforms/'+platform.src} width={platform.width} height={platform.height} alt=""/>{platform.file==='apple-books'&&<span>Apple Books</span>}</span>))}</div>)}</div>
  </div>
 </section>}

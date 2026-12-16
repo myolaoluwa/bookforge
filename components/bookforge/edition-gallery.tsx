@@ -1,7 +1,7 @@
 ﻿'use client'
 
 import Image from 'next/image'
-import {useRef, useState} from 'react'
+import {useRef, useState, useSyncExternalStore} from 'react'
 import {ChevronLeft, ChevronRight, Maximize2, X} from 'lucide-react'
 import {childrensBooks, covers, interiors, type Edition} from '@/lib/bookforge/editions'
 
@@ -19,7 +19,9 @@ function pagesFor(book: Edition) {
   return pages
 }
 
+const subscribe = () => () => {}
 export function EditionGallery({print = false, service, kids = false}: {print?: boolean; service?: string; kids?:boolean}) {
+  const ready = useSyncExternalStore(subscribe,()=>true,()=>false)
   const dialog = useRef<HTMLDialogElement>(null)
   const [current, choose] = useState<Edition>()
   const [page, setPage] = useState(0)
@@ -34,12 +36,11 @@ export function EditionGallery({print = false, service, kids = false}: {print?: 
   const readable = print || kids
   const books = kids ? childrensBooks : print ? interiors : covers
   const topic = kids ? 'childrens-books' : service || (print ? 'paperback-formatting' : 'book-cover-design')
-  const label = (book: Edition) => 'View ' + book.title + (book.id === 'blueprint-hardcover' ? ' interior' : '')
   return <>
-    <div className={'edition-list' + (kids ? ' children-list' : print ? ' print-list' : '')}>
+    <div data-ready={ready} className={'edition-list' + (kids ? ' children-list' : print ? ' print-list' : '')}>
       {books.map(book => <a key={book.id} id={book.id} className={book.wrap ? "edition-item jacket-feature" : "edition-item"}
         href={'/editions/' + book.id + '.webp'} aria-haspopup="dialog"
-        aria-label={label(book)} onClick={event => {
+        onClick={event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.current) return
           event.preventDefault()
           expand(false)
@@ -48,7 +49,7 @@ export function EditionGallery({print = false, service, kids = false}: {print?: 
           dialog.current.showModal()
           dialog.current.scrollTop = 0
         }}>
-        <div className="edition-art">
+        <div className="edition-art" aria-hidden="true">
           <Image unoptimized width={book.width} height={book.height} loading="lazy" src={'/editions/' + book.id + '.webp'} alt={book.alt}/>
           {book.picturePages && <Image unoptimized width={book.width} height={book.height} loading="lazy"
             src={'/editions/' + book.id + book.picturePages[1].suffix + '.webp'} alt={book.picturePages[1].alt}/>}
@@ -62,7 +63,7 @@ export function EditionGallery({print = false, service, kids = false}: {print?: 
           <p>Look closely at the name crossed off the list. The first clue is on the cover.</p>
           <span className="text-link">Inspect the wrap <Maximize2 aria-hidden="true"/></span>
         </div> : <>
-          <h3>{book.title}<Maximize2 aria-hidden="true"/></h3>
+          <h3><span className="sr-only">View </span>{book.title}<Maximize2 aria-hidden="true"/></h3>
           <span>{book.credit}</span>
         </>}
       </a>)}

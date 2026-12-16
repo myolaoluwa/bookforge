@@ -3,8 +3,8 @@ import {PageIntro,Arrow,CTA} from '@/components/bookforge/ui'
 import {PricingRows} from '@/components/bookforge/trust'
 import {priceLabel} from '@/lib/bookforge/trust'
 import {services} from '@/lib/bookforge/content'
-import {metadata} from '@/lib/bookforge/seo'
-export const generateMetadata=()=>metadata('Project pricing','What affects the cost of book editing and design.','/pricing')
+import {metadata as pageMetadata} from '@/lib/bookforge/seo'
+export const metadata=pageMetadata('Project pricing','What affects the cost of book editing and design.','/pricing')
 
 export default async function Pricing({searchParams}:{searchParams:Promise<{service?:string}>}){
  const {service}=await searchParams

@@ -6,7 +6,8 @@ test('visitors can inspect the covers and the selected pages of each interior',a
   await page.goto('/portfolio')
   const dialog=page.getByRole('dialog')
   for(const book of [...covers,...interiors]){
-    const trigger=page.getByRole('link',{name:'View '+book.title+(book.id==='blueprint-hardcover'?' interior':''),exact:true})
+    const trigger=page.locator('#'+book.id)
+    await expect(trigger).toHaveAccessibleName(new RegExp(book.title))
     await trigger.click()
     await expect(dialog).toBeVisible()
     await expect(dialog.getByRole('heading')).toHaveText(book.title)

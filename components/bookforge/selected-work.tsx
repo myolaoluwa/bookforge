@@ -25,7 +25,7 @@ export function SelectedWork({service}: {service?: string}) {
     </DocumentLink> :
     <div className="edition-shelf">
       {shelf.map(book => <a key={book.id} href={path + '#' + book.id} aria-label={'Find ' + book.title + ' in the portfolio'}>
-        <Image unoptimized width={book.width} height={book.height} loading="lazy" src={'/editions/' + book.id + '.webp'} alt={book.title}/>
+        <Image unoptimized width={book.width} height={book.height} loading="lazy" fetchPriority="low" src={'/editions/' + book.id + '-shelf.webp'} alt={book.title}/>
       </a>)}
     </div>}
   </div>

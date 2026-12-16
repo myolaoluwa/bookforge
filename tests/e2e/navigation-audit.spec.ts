@@ -9,6 +9,10 @@ test('public body and footer links load their destination documents',async({page
   const found=await page.locator('main a[href]:not([download]),footer a[href]').evaluateAll(nodes=>nodes.filter(node=>(node as HTMLElement).checkVisibility()).map(node=>({href:node.getAttribute('href')!,label:node.textContent?.trim()||'Image link'})));
   for(const item of found){
    if(!item.href.startsWith('/')||item.href.startsWith('//')||item.href.startsWith('/admin'))continue;
+   if(item.href.startsWith('/editions/')){
+    expect((await page.request.head(item.href)).ok(),item.href).toBe(true)
+    continue
+   }
    if(!links.has(item.href))links.set(item.href,{source,...item});
   }
   const anchors=await page.locator('main a[href^="#"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('href')!.slice(1)).filter(Boolean));

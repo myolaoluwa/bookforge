@@ -158,3 +158,6 @@ html:has(.edition-dialog[open]){overflow:hidden}
  .edition-pages img{max-height:56px}
 }
 @media(max-width:480px){.selected-work .kids-link{display:flex;width:fit-content;margin:14px 0 0}}
+@media (scripting:enabled){
+ .edition-list[data-ready=false] .edition-item{pointer-events:none;interactivity:inert}
+}

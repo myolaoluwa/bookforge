@@ -1,6 +1,6 @@
 ﻿'use client'
 
-import {useState} from 'react'
+import {useState,useSyncExternalStore} from 'react'
 import edits from '@/lib/bookforge/copyedits.json'
 import {CTA} from './ui'
 
@@ -16,7 +16,9 @@ function EditedLine({edit}: {edit: typeof edits[number]}) {
   return <>{parts}{edit.after.slice(start)}</>
 }
 
+const subscribe=()=>()=>{}
 export function CopyeditStudy(){
+  const ready=useSyncExternalStore(subscribe,()=>true,()=>false)
   const [edit, select] = useState(edits[0])
   return <section className="paper-section" id="copyediting" aria-labelledby="edit-title">
     <div className="wrap edit-study">
@@ -29,7 +31,7 @@ export function CopyeditStudy(){
       </div>
       <div>
         <div className="edit-options" role="group" aria-label="Choose a sentence">
-          {edits.map(item => <button key={item.label} type="button" aria-pressed={item===edit} onClick={()=>select(item)}>{item.label}</button>)}
+          {edits.map(item => <button key={item.label} type="button" disabled={!ready} aria-pressed={item===edit} onClick={()=>select(item)}>{item.label}</button>)}
         </div>
         <div aria-live="polite" aria-atomic="true">
           <div className="edit-lines">

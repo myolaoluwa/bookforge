@@ -3,23 +3,25 @@ import AxeBuilder from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
 
 test('the sample viewer exposes labeled original work and adapts its reading view',async({page})=>{
- await page.goto('/');
+ await page.goto('/portfolio?view=print#samples');
  await expect(page.getByRole('region',{name:'Print interior demonstration'})).toBeVisible();
- await page.getByRole('button',{name:'Ebook preview',exact:true}).click();
- const sample=page.getByRole('region',{name:'Ebook preview demonstration'});
+ await page.getByRole('button',{name:'eBook preview',exact:true}).click();
+ const sample=page.getByRole('region',{name:'eBook preview demonstration'});
  await expect(sample.locator('p').first()).toHaveCSS('font-size','16px');
  await page.getByRole('button',{name:'Enlarge reading view',exact:true}).click();
  await expect(sample.locator('p').first()).toHaveCSS('font-size','20px');
- await expect(page.locator('.sample-annotation>span')).toContainText('Not a client publication');
+ await expect(page.locator('.sample-annotation>span')).toContainText('BookForge studio study');
  await page.getByRole('button',{name:'Cover',exact:true}).click();
  await expect(page.getByRole('region',{name:'Cover demonstration'}).getByRole('img')).toBeVisible();
 });
 
-test('service finder recommends a relevant service and carries it into the brief',async({page})=>{
- await page.goto('/pricing');await page.getByLabel('Where would a little help make the difference?').selectOption('cover');
- await page.locator('.finder-result').getByRole('link',{name:'Get a tailored quote'}).click();
- await expect(page.getByLabel('What would you like help with?')).toHaveValue('book-cover-design');
-});
+test('pricing directs an author to a quote and a downloadable brief',async({page})=>{
+ await page.goto('/pricing')
+ await page.getByRole('link',{name:'Ask Adele for a quote'}).click()
+ await expect(page.locator('main h1')).toHaveText('Contact Adele')
+ await page.getByRole('link',{name:'Prepare a downloadable brief'}).click()
+ await expect(page.locator('main h1')).toHaveText('Prepare a project brief')
+})
 
 test('format and platform choices survive navigation and the local brief download',async({page})=>{
  await page.goto('/request-a-proposal');
@@ -38,9 +40,9 @@ test('format and platform choices survive navigation and the local brief downloa
 });
 
 test('unconfigured calendar and cinematic craft scenes never simulate bookings or clients',async({page})=>{
- await page.goto('/consultation');await expect(page.getByText('Calendar availability pending')).toBeVisible();await expect(page.getByRole('link',{name:'Open the booking calendar'})).toHaveCount(0);
- await page.goto('/portfolio');await expect(page.locator('.craft-work-grid .craft-experience')).toHaveCount(2);await expect(page.locator('.craft-provenance').first()).toContainText('not client publications');
- await page.goto('/testimonials');await expect(page.locator('.craft-promise')).toContainText('Handled with care');await expect(page.locator('.content-placeholder')).toHaveCount(0);
+ await page.goto('/consultation');await expect(page.getByText('Request a conversation')).toBeVisible();await expect(page.getByRole('link',{name:'Open the booking calendar'})).toHaveCount(0);
+ await page.goto('/portfolio');await expect(page.locator('.study-heading')).toContainText('fictional studio sample');
+ await page.goto('/testimonials');await expect(page.locator('.review-story')).toContainText('Matthew Fiedler');await expect(page.locator('.content-placeholder')).toHaveCount(0);
 });
 
 test('new trust pages are accessible and fit mobile',async({page})=>{

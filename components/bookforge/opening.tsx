@@ -40,15 +40,23 @@ const frames=[
 export function Opening(){
  const section=useRef<HTMLElement>(null)
  const [index,show]=useState(0)
+ const [loadedThrough,loadThrough]=useState(0)
 
  useEffect(()=>{
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
   let inView=false
   let timer:number|undefined
+  let preload:number|undefined
   function update(){
    window.clearInterval(timer)
+   window.clearTimeout(preload)
    if(!inView||document.hidden||motion.matches)return
-   timer=window.setInterval(()=>show(current=>(current+1)%frames.length),6000)
+   const next=(index+1)%frames.length
+   preload=window.setTimeout(()=>loadThrough(n=>Math.max(n,next)),2000)
+   timer=window.setInterval(()=>{
+    const image=section.current?.querySelectorAll<HTMLImageElement>('picture img')[next]
+    if(image?.complete&&image.naturalWidth)show(next)
+   },6000)
   }
   const observer=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update()})
   observer.observe(section.current!)
@@ -56,15 +64,16 @@ export function Opening(){
   document.addEventListener('visibilitychange',update)
   return ()=>{
    window.clearInterval(timer)
+   window.clearTimeout(preload)
    observer.disconnect()
    motion.removeEventListener('change',update)
    document.removeEventListener('visibilitychange',update)
   }
- },[])
+ },[index])
 
  return <section className="opening" ref={section} aria-label="Publishing services for authors">
   <div className="book-scenes">
-   {frames.map(({file,alt},i)=><picture key={file} data-current={index===i} className={'scene-'+file}>
+   {frames.slice(0,loadedThrough+1).map(({file,alt},i)=><picture key={file} data-current={index===i} className={'scene-'+file}>
     <source media="(max-width:760px)" srcSet={'/craft/study-'+file+'-small.webp'}/>
     <img aria-hidden={index!==i} src={'/craft/study-'+file+'.webp'} alt={alt} fetchPriority={i===0?'high':'low'} width={1672} height={941}/>
    </picture>)}
